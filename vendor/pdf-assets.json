@@ -1,0 +1,46 @@
+[
+  {
+    "url": "https://registry.npmjs.org/pdfjs-dist/-/pdfjs-dist-4.10.38.tgz",
+    "integrity": "sha512-/Y3fcFrXEAsMjJXeL9J8+ZG9U01LbuWaYypvDW2ycW1jL269L3js3DVBjDJ0Up9Np1uqDXsDrRihHANhZOlwdQ==",
+    "files": {
+      "package/legacy/build/pdf.mjs": "pdf.mjs",
+      "package/legacy/build/pdf.worker.mjs": "pdf.worker.mjs",
+      "package/LICENSE": "LICENSE-pdfjs.txt"
+    }
+  },
+  {
+    "url": "https://registry.npmjs.org/tesseract.js/-/tesseract.js-6.0.1.tgz",
+    "integrity": "sha512-/sPvMvrCtgxnNRCjbTYbr7BRu0yfWDsMZQ2a/T5aN/L1t8wUQN6tTWv6p6FwzpoEBA0jrN2UD2SX4QQFRdoDbA==",
+    "files": {
+      "package/dist/tesseract.esm.min.js": "ocr/tesseract.esm.min.js",
+      "package/dist/worker.min.js": "ocr/worker.min.js",
+      "package/dist/worker.min.js.LICENSE.txt": "ocr/worker.min.js.LICENSE.txt",
+      "package/LICENSE.md": "ocr/LICENSE-tesseract.txt"
+    }
+  },
+  {
+    "url": "https://registry.npmjs.org/tesseract.js-core/-/tesseract.js-core-6.0.0.tgz",
+    "integrity": "sha512-1Qncm/9oKM7xgrQXZXNB+NRh19qiXGhxlrR8EwFbK5SaUbPZnS5OMtP/ghtqfd23hsr1ZvZbZjeuAGcMxd/ooA==",
+    "files": {
+      "package/tesseract-core.wasm.js": "ocr/core/tesseract-core.wasm.js",
+      "package/tesseract-core-simd.wasm.js": "ocr/core/tesseract-core-simd.wasm.js",
+      "package/tesseract-core-lstm.wasm.js": "ocr/core/tesseract-core-lstm.wasm.js",
+      "package/tesseract-core-simd-lstm.wasm.js": "ocr/core/tesseract-core-simd-lstm.wasm.js",
+      "package/LICENSE": "ocr/LICENSE-tesseract-core.txt"
+    }
+  },
+  {
+    "url": "https://registry.npmjs.org/@tesseract.js-data/hrv/-/hrv-1.0.0.tgz",
+    "integrity": "sha512-0qwO8Yjc1NfwjoQ7WEdBPDbKWnAitQSRALfqUQ4PuQkGG/hPmRJdO/QRR9s/OmPm2Pwo/NKdjgg41cG8HqoCxg==",
+    "files": {
+      "package/4.0.0_best_int/hrv.traineddata.gz": "ocr/lang/hrv.traineddata.gz"
+    }
+  },
+  {
+    "url": "https://registry.npmjs.org/@tesseract.js-data/eng/-/eng-1.0.0.tgz",
+    "integrity": "sha512-mbTumm6KQPUHyzTPQaF3ObXYnx0SqqfV2nabqFVQBwD6Kl7PhGSLSzOlfFTWy0P3BjghaSKA2W9GB19Jk+ZcTg==",
+    "files": {
+      "package/4.0.0_best_int/eng.traineddata.gz": "ocr/lang/eng.traineddata.gz"
+    }
+  }
+]
