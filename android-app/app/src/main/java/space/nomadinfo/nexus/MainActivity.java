@@ -69,6 +69,21 @@ public class MainActivity extends Activity {
     private String geoOrigin;
     private GeolocationPermissions.Callback geoCb;
 
+    private static boolean nexusOrigin(Uri uri) {
+        return "https".equals(uri.getScheme()) && "dpurgar3.github.io".equals(uri.getHost())
+                && uri.getUserInfo() == null && (uri.getPort() == -1 || uri.getPort() == 443);
+    }
+
+    private static boolean nexusPage(Uri uri) {
+        String path = uri.getEncodedPath();
+        return nexusOrigin(uri) && ("/nexus/".equals(path) || "/nexus/index.html".equals(path));
+    }
+
+    private static boolean pairingLink(Uri uri, String scheme) {
+        return uri != null && scheme.equals(uri.getScheme()) && "povezi".equals(uri.getEncodedAuthority())
+                && (uri.getPath() == null || uri.getPath().isEmpty() || "/".equals(uri.getPath()));
+    }
+
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -84,6 +99,7 @@ public class MainActivity extends Activity {
         s.setGeolocationEnabled(true);
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setAllowFileAccess(false);
+        s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         s.setTextZoom(100);
         s.setUserAgentString(s.getUserAgentString() + " NexusApp/1");
 
@@ -92,25 +108,38 @@ public class MainActivity extends Activity {
             @Override
             public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
                 Uri u = r.getUrl();
-                String sc = u.getScheme() == null ? "" : u.getScheme();
-                if (u.toString().startsWith(URL)) return false;
+                if (!r.isForMainFrame()) return true;
+                if (nexusPage(u)) return false;
+                String scheme = u.getScheme();
                 try {
-                    Intent i;
-                    if (sc.equals("intent")) {
-                        i = Intent.parseUri(u.toString(), Intent.URI_INTENT_SCHEME);
+                    Intent external;
+                    if ("intent".equals(scheme)) {
+                        Intent parsed = Intent.parseUri(u.toString(), Intent.URI_INTENT_SCHEME);
+                        Uri destination = parsed.getData();
+                        String target = parsed.getPackage();
+                        if (!(("space.nomadinfo.nexus".equals(target) && pairingLink(destination, "nexusapp"))
+                                || ("space.nomadinfo.nexusauto".equals(target) && pairingLink(destination, "nexusauto")))) {
+                            return true;
+                        }
+                        external = new Intent(Intent.ACTION_VIEW, destination).setPackage(target);
+                    } else if ("http".equals(scheme) || "https".equals(scheme)) {
+                        external = new Intent(Intent.ACTION_VIEW, u).addCategory(Intent.CATEGORY_BROWSABLE);
+                    } else if ("tel".equals(scheme)) {
+                        external = new Intent(Intent.ACTION_DIAL, u);
                     } else {
-                        i = new Intent(Intent.ACTION_VIEW, u);
+                        return true;
                     }
-                    startActivity(i);
+                    startActivity(external);
                 } catch (Exception e) {
-                    if (sc.equals("intent")) toast("Ta aplikacija nije instalirana.");
+                    if ("intent".equals(scheme)) toast("Ta aplikacija nije instalirana.");
                 }
                 return true;
             }
 
             @Override
             public void onPageFinished(WebView v, String url) {
-                pageReady = true;
+                pageReady = nexusPage(Uri.parse(url));
+                if (!pageReady) return;
                 if (pendingKeysJs != null) {
                     String js = pendingKeysJs;
                     pendingKeysJs = null;
@@ -142,6 +171,10 @@ public class MainActivity extends Activity {
 
             @Override
             public void onGeolocationPermissionsShowPrompt(String origin, GeolocationPermissions.Callback cb) {
+                if (!nexusOrigin(Uri.parse(origin))) {
+                    cb.invoke(origin, false, false);
+                    return;
+                }
                 if (has(Manifest.permission.ACCESS_FINE_LOCATION) || has(Manifest.permission.ACCESS_COARSE_LOCATION)) {
                     cb.invoke(origin, true, false);
                 } else {
@@ -191,7 +224,7 @@ public class MainActivity extends Activity {
             return;
         }
         Uri d = i.getData();
-        if (d != null && "nexusapp".equals(d.getScheme())) {
+        if (pairingLink(d, "nexusapp")) {
             try {
                 JSONObject k = new JSONObject();
                 k.put("g", nz(d.getQueryParameter("g")));
