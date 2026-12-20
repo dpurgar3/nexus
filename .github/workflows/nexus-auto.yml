@@ -1,9 +1,10 @@
-name: NexusAuto razvojni APK
+name: NEXUS Auto APK
 on:
   workflow_dispatch: {}
 
+# contents: write treba samo za objavu potpisanog APK-a u Releases
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -11,6 +12,8 @@ jobs:
     defaults:
       run:
         working-directory: android-auto
+    env:
+      KEYSTORE_B64: ${{ secrets.NEXSUS_KEYSTORE_B64 }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -22,8 +25,31 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.10.2'
-      - run: gradle assembleDebug --no-daemon --stacktrace
+      - name: Potpisana verzija
+        if: env.KEYSTORE_B64 != ''
+        env:
+          NEXSUS_STORE_PASSWORD: ${{ secrets.NEXSUS_STORE_PASSWORD }}
+          NEXSUS_KEY_ALIAS: ${{ secrets.NEXSUS_KEY_ALIAS }}
+          NEXSUS_KEY_PASSWORD: ${{ secrets.NEXSUS_KEY_PASSWORD }}
+        run: |
+          printf '%s' "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/nexus.p12"
+          NEXSUS_STORE_FILE="$RUNNER_TEMP/nexus.p12" gradle assembleRelease --no-daemon --stacktrace
+          rm -f "$RUNNER_TEMP/nexus.p12"
+          cp app/build/outputs/apk/release/app-release.apk NexusAuto.apk
+      - name: Razvojna verzija (nema kljuca)
+        if: env.KEYSTORE_B64 == ''
+        run: gradle assembleDebug --no-daemon --stacktrace
+      - uses: softprops/action-gh-release@v2
+        if: env.KEYSTORE_B64 != ''
+        with:
+          tag_name: nexus-auto
+          name: NEXUS Auto (Android Auto)
+          target_commitish: ${{ github.sha }}
+          body: 'Instalacija: preuzmi NexusAuto.apk na mobitel i otvori ga. Izgradnja br. ${{ github.run_number }}.'
+          files: android-auto/NexusAuto.apk
+          make_latest: true
       - uses: actions/upload-artifact@v4
+        if: env.KEYSTORE_B64 == ''
         with:
           name: NexusAuto-debug
           path: android-auto/app/build/outputs/apk/debug/app-debug.apk
