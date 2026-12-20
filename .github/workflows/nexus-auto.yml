@@ -1,11 +1,10 @@
-name: NEXUS Auto APK
+name: NexusAuto razvojni APK
 on:
-  push:
-    branches: [main]
-    paths: ['android-auto/**', '.github/workflows/nexus-auto.yml']
   workflow_dispatch: {}
+
 permissions:
-  contents: write
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -14,6 +13,8 @@ jobs:
         working-directory: android-auto
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -21,16 +22,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.10.2'
-      - name: Kljuc za potpis
-        run: base64 -d keystore.b64 > app/nexus.jks
-      - name: Izgradi APK
-        run: gradle assembleRelease --no-daemon --stacktrace
-      - run: cp app/build/outputs/apk/release/app-release.apk NexusAuto.apk
-      - uses: softprops/action-gh-release@v2
+      - run: gradle assembleDebug --no-daemon --stacktrace
+      - uses: actions/upload-artifact@v4
         with:
-          tag_name: nexus-auto
-          name: NEXUS Auto (Android Auto)
-          target_commitish: ${{ github.sha }}
-          body: 'Instalacija: preuzmi NexusAuto.apk na mobitel i otvori ga. Izgradnja br. ${{ github.run_number }}.'
-          files: android-auto/NexusAuto.apk
-          make_latest: true
+          name: NexusAuto-debug
+          path: android-auto/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
