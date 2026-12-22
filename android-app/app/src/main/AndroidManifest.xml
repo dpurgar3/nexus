@@ -22,7 +22,7 @@
     <application
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
-        android:label="NEXUS AI"
+        android:label="NEXSUS AI"
         android:theme="@style/Nexus">
 
         <activity
@@ -44,7 +44,7 @@
             <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
         </activity>
 
-        <receiver android:name=".MicWidget" android:exported="false" android:label="NEXUS – pitaj glasom">
+        <receiver android:name=".MicWidget" android:exported="false" android:label="NEXSUS – pitaj glasom">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>

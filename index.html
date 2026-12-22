@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="ikona-192.png">
 <link rel="apple-touch-icon" href="ikona-192.png">
-<title>NEXUS AI</title>
+<title>NEXSUS AI</title>
 <script>
 /* NEXUS aplikacija (APK): govor, čitanje naglas i spremanje preko telefona */
 (function(){
@@ -197,12 +197,14 @@ button{font:inherit;cursor:pointer}
 #setup input{width:100%;margin:6px 0;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:16px}
 #setup button{margin-top:10px;padding:10px 18px;border-radius:10px;border:0;background:var(--accent);color:#fff;font-weight:600}
 
+.logo{background:url(ikona-192.png) center/contain no-repeat!important;color:transparent!important;border-radius:50%!important}
+@media(max-width:430px){.card .acts{flex-wrap:wrap}.card .acts button{flex:1 1 40%}#box .row{gap:2px}#box .ib{padding:4px 3px}#box .ib.web{font-size:11px;padding:4px 5px}#box #micBtn{width:42px;height:42px;flex:none;padding:0}#send{padding:10px 9px;font-size:14px}}
 </style>
 </head>
 <body>
 <div id="app">
   <aside id="side">
-    <div class="brand"><div class="logo">N</div><div><b>NEXUS AI</b><small>osobni asistent · mobitel</small></div></div>
+    <div class="brand"><div class="logo">N</div><div><b>NEXSUS AI</b><small>osobni asistent · mobitel</small></div></div>
     <button id="newBtn">＋ Novi razgovor</button>
     <input id="search" placeholder="Traži razgovore…">
     <div id="convs"></div>
@@ -223,7 +225,7 @@ button{font:inherit;cursor:pointer}
     <div id="bottom"><div class="wrap">
       <div id="box">
         <div id="pending"></div>
-        <textarea id="inp" rows="1" placeholder="Pitaj NEXUS bilo što…"></textarea>
+        <textarea id="inp" rows="1" placeholder="Pitaj NEXSUS bilo što…"></textarea>
         <div class="row">
           <button class="ib" id="camBtn" title="Fotografiraj">📷</button>
           <button class="ib" id="attBtn" title="Priloži sliku ili datoteku">📎</button>
@@ -242,14 +244,14 @@ button{font:inherit;cursor:pointer}
 <input type="file" id="impFile" hidden accept=".json,application/json">
 
 <div id="modal"><div class="card">
-  <h2>Postavke NEXUS-a</h2>
+  <h2>Postavke NEXSUS-a</h2>
   <label>Gemini API ključ</label>
   <input id="gkeyTxt" type="password" placeholder="zalijepi ključ" autocomplete="off">
   <label>Groq API ključ — rezerva kad Gemini potroši limit (neobavezno)</label>
   <input id="qkeyTxt" type="password" placeholder="gsk_..." autocomplete="off">
-  <label>NEXUS ključ (za kalendar, mail, kontakte i znanje)</label>
+  <label>NEXSUS ključ (za kalendar, mail, kontakte i znanje)</label>
   <input id="tokTxt" type="password" autocomplete="off">
-  <label>Dodatne upute za NEXUS (neobavezno)</label>
+  <label>Dodatne upute za NEXSUS (neobavezno)</label>
   <textarea id="sysTxt" style="min-height:120px"></textarea>
   <label>Kreativnost (0 = precizno, 1 = maštovito)</label>
   <input id="tempTxt" type="number" min="0" max="1.5" step="0.1">
@@ -263,7 +265,7 @@ button{font:inherit;cursor:pointer}
   </div>
 </div></div>
 <script>
-const BASE_SYS = `Ti si NEXUS AI, osobni AI asistent svog vlasnika (sve o njemu i njegovom poslu piše u bloku ZNANJE). Radiš na njegovom mobitelu.
+const BASE_SYS = `Ti si NEXSUS AI, osobni AI asistent svog vlasnika (sve o njemu i njegovom poslu piše u bloku ZNANJE). Radiš na njegovom mobitelu.
 
 Kako radiš:
 - Uvijek odgovaraš na hrvatskom (osim kad traži drugi jezik).
@@ -453,7 +455,7 @@ function renderMsgs(){
   const list = $('#list'); list.innerHTML = '';
   const c = cur();
   if (!c || !c.messages.length){
-    list.innerHTML = `<div id="welcome"><div class="logo">N</div><h1>NEXUS AI</h1><div>Bok, što radimo danas?</div>
+    list.innerHTML = `<div id="welcome"><div class="logo">N</div><h1>NEXSUS AI</h1><div>Bok, što radimo danas?</div>
       <div class="chips">
         <button class="chip">Napiši objavu za Facebook za petak navečer</button>
         <button class="chip">Prevedi na njemački: Rezervacija je potvrđena</button>
@@ -1095,7 +1097,7 @@ function talkBtn(on){
 function setStatus(on, t){ $('#dot').classList.toggle('on', on); $('#stxt').textContent = t; }
 function setReady(){
   if (!settings.gkey && !settings.qkey){ setStatus(false, 'Treba Gemini ključ — ⚙ Postavke'); return; }
-  setStatus(navigator.onLine, (navigator.onLine ? 'NEXUS spreman' : 'nema interneta') + (settings.qkey ? ' · rezerva ✓' : '') + (GTOKEN_GET() ? ' · Google ✓' : '') + (knowledge.length ? ' · znanje ✓' : ''));
+  setStatus(navigator.onLine, (navigator.onLine ? 'NEXSUS spreman' : 'nema interneta') + (settings.qkey ? ' · rezerva ✓' : '') + (GTOKEN_GET() ? ' · Google ✓' : '') + (knowledge.length ? ' · znanje ✓' : ''));
 }
 let tocno = LS.get('tocno', true), forceNext = null, proofNext = false;
 function renderQ(){ const b = $('#qBtn'); b.classList.toggle('on', tocno); b.textContent = tocno ? '🎯 Točno' : '⚡ Brzo'; }
@@ -1313,7 +1315,7 @@ if ('speechSynthesis' in window) speechSynthesis.getVoices();
       showErr(m);
     };
     rec.onend = () => {
-      on = false; clearTimeout(silence); btn.classList.remove('rec'); btn.textContent = '🎤'; $('#inp').placeholder = 'Pitaj NEXUS bilo što…';
+      on = false; clearTimeout(silence); btn.classList.remove('rec'); btn.textContent = '🎤'; $('#inp').placeholder = 'Pitaj NEXSUS bilo što…';
       if (!failed && finalTxt && $('#inp').value.trim()){ lastVoice = true; send(); }
     };
     try{ rec.start(); }catch(err){ showErr('Mikrofon se ne može pokrenuti: ' + err.message); }
